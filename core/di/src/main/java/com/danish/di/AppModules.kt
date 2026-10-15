@@ -1,0 +1,14 @@
+package com.danish.di
+
+import com.danish.auth.di.authDataModule
+import com.danish.datastore.di.datastoreModule
+import com.danish.network.di.networkModule
+import org.koin.dsl.module
+
+val appModules= module {
+    includes(
+        networkModule,
+        authDataModule,
+        datastoreModule
+    )
+}

@@ -1,0 +1,32 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace = "com.danish.datastore"
+    compileSdk {
+        version = release(37)
+    }
+
+    defaultConfig {
+        minSdk = 24
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+}
+
+dependencies {
+    //datastore
+    implementation(libs.androidx.datastore.preferences)
+    //corutines
+    implementation(libs.kotlinx.coroutines.core)
+    //koin
+    implementation(libs.koin.core)
+    // Unit testing
+    testImplementation(libs.junit)
+}
