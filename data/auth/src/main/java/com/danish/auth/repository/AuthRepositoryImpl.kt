@@ -1,8 +1,11 @@
 package com.danish.auth.repository
 
 import com.danish.auth.model.AuthSession
+import com.danish.auth.model.AuthTokens
+import com.danish.auth.model.AuthUser
 import com.danish.auth.remote.api.AuthApi
 import com.danish.auth.remote.dto.LoginRequestDto
+import com.danish.auth.remote.dto.RefreshTokenRequestDto
 import com.danish.auth.remote.dto.toDomain
 import com.danish.datastore.core.SessionStorage
 import com.danish.network.ApiResult
@@ -22,8 +25,8 @@ class AuthRepositoryImpl(
         }
         return when (result) {
             is ApiResult.Success -> {
-                val session=result.data
-                sessionStorage.saveTokens(session.accessToken,session.refreshToken)
+                val session = result.data
+                sessionStorage.saveTokens(session.accessToken, session.refreshToken)
                 session
             }
 
@@ -31,6 +34,49 @@ class AuthRepositoryImpl(
                 message = result.message,
                 statusCode = result.code
             )
+        }
+    }
+
+    override suspend fun getCurrentUser(): AuthUser {
+        val accessToken = sessionStorage.getAccessToken()
+            ?: throw AuthRequestException(message = "User is not logged in")
+        val result = safeApiCall {
+            authApi.getCurrentUser(accessToken = accessToken).toDomain()
+        }
+        return when (result) {
+            is ApiResult.Error -> throw AuthRequestException(
+                message = result.message,
+                statusCode = result.code
+            )
+
+            is ApiResult.Success -> result.data
+        }
+    }
+
+    override suspend fun refreshToken(): AuthTokens {
+        val savedRefreshToken = sessionStorage.getRefreshToken() ?: throw AuthRequestException(
+            message = "Refresh token not found"
+        )
+        val result = safeApiCall {
+            authApi.refreshToken(RefreshTokenRequestDto(refreshToken = savedRefreshToken))
+        }
+        return when (result) {
+            is ApiResult.Error -> throw AuthRequestException(
+                message = result.message,
+                statusCode = result.code
+            )
+
+            is ApiResult.Success -> {
+                val response = result.data
+                sessionStorage.saveTokens(
+                    accessToken = response.accessToken,
+                    refreshToken = response.refreshToken
+                )
+                AuthTokens(
+                    accessToken = response.accessToken,
+                    refreshToken = response.refreshToken
+                )
+            }
         }
     }
 

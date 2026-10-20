@@ -27,6 +27,7 @@ dependencies {
     implementation(projects.core.network)
     implementation(projects.data.auth)
     implementation(projects.core.cache.datastore)
+    implementation(projects.feature.auth.authImpl)
     //testing
     testImplementation(libs.junit)
 }

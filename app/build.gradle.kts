@@ -58,4 +58,5 @@ dependencies {
 
     //Modules
     implementation(projects.core.di)
+    implementation(projects.core.designsystem)
 }

@@ -6,7 +6,7 @@ import com.danish.auth.model.AuthUser
 
 interface AuthRepository {
     suspend fun login(username:String,password:String): AuthSession
-//    suspend fun getCurrentUser(): AuthUser
-//    suspend fun refreshToken(): AuthTokens
+    suspend fun getCurrentUser(): AuthUser
+    suspend fun refreshToken(): AuthTokens
     suspend fun logout()
 }
