@@ -27,7 +27,9 @@ fun AppButton(
         shape = AppShape.Button,
         colors = ButtonDefaults.buttonColors(
             containerColor = AppTheme.colors.primary,
-            contentColor = AppTheme.colors.onPrimary
+            contentColor = AppTheme.colors.onPrimary,
+            disabledContainerColor = AppTheme.colors.primary,
+            disabledContentColor = AppTheme.colors.onPrimary,
         )
     ) {
         if (isLoading) {

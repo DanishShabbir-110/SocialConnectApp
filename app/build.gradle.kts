@@ -55,8 +55,21 @@ dependencies {
 
     // Koin
     implementation(libs.koin.android)
+    implementation(libs.koin.core)
+    implementation(libs.koin.compose)
+
 
     //Modules
     implementation(projects.core.di)
     implementation(projects.core.designsystem)
+    implementation(projects.feature.auth.authApi)
+    implementation(projects.core.navigation)
+    implementation(projects.core.cache.datastore)
+
+    //Splash API
+    implementation(libs.androidx.core.splashscreen)
+
+    //Navigation
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
 }

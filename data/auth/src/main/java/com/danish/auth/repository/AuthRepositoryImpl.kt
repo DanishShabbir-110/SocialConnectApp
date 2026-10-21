@@ -30,10 +30,21 @@ class AuthRepositoryImpl(
                 session
             }
 
-            is ApiResult.Error -> throw AuthRequestException(
-                message = result.message,
-                statusCode = result.code
-            )
+            is ApiResult.Error -> {
+                val errorMessage = when (result.code) {
+                    400, 401 -> "Incorrect username or password"
+                    429 -> "Too many login attempts. Please try again later"
+                    in 500..599 -> "Server error. Please try again later"
+                    else -> result.message.ifBlank {
+                        "Login failed. Please try again"
+                    }
+                }
+
+                throw AuthRequestException(
+                    message = errorMessage,
+                    statusCode = result.code
+                )
+            }
         }
     }
 

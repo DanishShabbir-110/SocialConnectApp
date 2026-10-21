@@ -11,7 +11,7 @@ import com.danish.auth_impl.presentation.screens.auth.LoginViewModel
 import com.danish.navigation.Navigator
 import org.koin.compose.viewmodel.koinViewModel
 
-fun EntryProviderScope<NavKey>.loginEntry(navigator: Navigator,onNavigateToFeed: () -> Unit){
+fun EntryProviderScope<NavKey>.loginEntry(navigator: Navigator){
     entry<AuthRoute.Auth>{
         val viewModel: LoginViewModel= koinViewModel()
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -23,9 +23,7 @@ fun EntryProviderScope<NavKey>.loginEntry(navigator: Navigator,onNavigateToFeed:
             navigator = navigator,
             onEffect={effect->
                 when(effect){
-                    LoginEffect.NavigateToFeed ->{
-                        onNavigateToFeed()
-                    }
+                    LoginEffect.NavigateToFeed -> Unit
                 }
             }
         )

@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.danish.auth"
+    namespace = "com.danish.domain.auth"
     compileSdk {
         version = release(37)
     }

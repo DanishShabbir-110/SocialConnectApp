@@ -40,7 +40,7 @@ abstract class BaseViewModel<S : BaseStates, I : BaseEffects, E : BaseEvents>
     protected fun showToast(message:String){
         emitBaseEffect(BaseEffectsOfBaseViewModel.ShowToast(message))
     }
-    fun emitBaseEffect(effect: BaseEffectsOfBaseViewModel){
+    private fun emitBaseEffect(effect: BaseEffectsOfBaseViewModel){
         viewModelScope.launch {
             _baseEffects.emit(effect)
         }

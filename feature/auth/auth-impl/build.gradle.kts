@@ -39,6 +39,7 @@ dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.domain.auth)
     implementation(projects.core.navigation)
+    implementation(projects.feature.auth.authApi)
 
     //koin
     implementation(libs.koin.core)
@@ -49,4 +50,7 @@ dependencies {
 
     //Serialization
     implementation(libs.ktor.serialization.kotlinx.json)
+
+    //Ktor
+    implementation(libs.ktor.client.core)
 }

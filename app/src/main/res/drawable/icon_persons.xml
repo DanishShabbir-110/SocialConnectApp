@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+  <!-- Main person head -->
+  <path
+      android:fillColor="@color/socialconnect_splash_icon"
+      android:pathData="M10,8
+            a2,2 0,1 0,4 0
+            a2,2 0,1 0,-4 0Z" />
+
+  <!-- Main person body -->
+  <path
+      android:fillColor="@color/socialconnect_splash_icon"
+      android:pathData="M8,16
+            C8,13.8 9.5,12.5 12,12.5
+            C14.5,12.5 16,13.8 16,16
+            V17
+            H8Z" />
+
+  <!-- Left person head -->
+  <path
+      android:fillColor="@color/socialconnect_splash_icon"
+      android:pathData="M5.5,10
+            a1.5,1.5 0,1 0,3 0
+            a1.5,1.5 0,1 0,-3 0Z" />
+
+  <!-- Left person body -->
+  <path
+      android:fillColor="@color/socialconnect_splash_icon"
+      android:pathData="M4,16
+            C4,14.4 5,13.2 6.8,13.2
+            C7.3,13.2 7.7,13.3 8,13.5
+            C7.3,14.5 7,15.5 7,17
+            H4Z" />
+
+  <!-- Right person head -->
+  <path
+      android:fillColor="@color/socialconnect_splash_icon"
+      android:pathData="M15.5,10
+            a1.5,1.5 0,1 0,3 0
+            a1.5,1.5 0,1 0,-3 0Z" />
+
+  <!-- Right person body -->
+  <path
+      android:fillColor="@color/socialconnect_splash_icon"
+      android:pathData="M20,16
+            C20,14.4 19,13.2 17.2,13.2
+            C16.7,13.2 16.3,13.3 16,13.5
+            C16.7,14.5 17,15.5 17,17
+            H20Z" />
+
+</vector>

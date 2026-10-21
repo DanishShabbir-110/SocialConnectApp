@@ -14,7 +14,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.danish.designsystem.theme.AppShape
 import com.danish.designsystem.theme.AppTextStyle
-import com.danish.designsystem.theme.AppTheme
+import com.danish.designsystem.theme.AppTheme.colors
 
 @Composable
 fun AppTextField(
@@ -47,7 +47,7 @@ fun AppTextField(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = AppTheme.colors.onSurface
+                    tint = colors.onSurface
                 )
             }
         },
@@ -61,7 +61,7 @@ fun AppTextField(
                             Icons.Default.VisibilityOff
                         },
                         contentDescription = "Toggle password visibility",
-                        tint = AppTheme.colors.onSurface
+                        tint = colors.onSurface
                     )
                 }
             }
@@ -72,15 +72,31 @@ fun AppTextField(
             VisualTransformation.None
         },
         colors = OutlinedTextFieldDefaults.colors(
-            focusedTextColor = AppTheme.colors.onSurface,
-            unfocusedTextColor = AppTheme.colors.onSurface,
-            focusedContainerColor = AppTheme.colors.surface,
-            unfocusedContainerColor = AppTheme.colors.surface,
-            focusedBorderColor = AppTheme.colors.primary,
-            unfocusedBorderColor = AppTheme.colors.onSurface.copy(alpha = 0.35f),
-            focusedLabelColor = AppTheme.colors.primary,
-            unfocusedLabelColor = AppTheme.colors.onSurface,
-            cursorColor = AppTheme.colors.primary
+            focusedTextColor = colors.onSurface,
+            unfocusedTextColor = colors.onSurface,
+            disabledTextColor = colors.onSurface.copy(alpha = 0.65f),
+
+            focusedContainerColor = colors.surface,
+            unfocusedContainerColor = colors.surface,
+            disabledContainerColor = colors.surface,
+
+            focusedBorderColor = colors.primary,
+            unfocusedBorderColor = colors.onSurface.copy(alpha = 0.35f),
+            disabledBorderColor = colors.onSurface.copy(alpha = 0.25f),
+
+            focusedLabelColor = colors.primary,
+            unfocusedLabelColor = colors.onSurface,
+            disabledLabelColor = colors.onSurface.copy(alpha = 0.65f),
+
+            focusedLeadingIconColor = colors.onSurface,
+            unfocusedLeadingIconColor = colors.onSurface,
+            disabledLeadingIconColor = colors.onSurface.copy(alpha = 0.65f),
+
+            focusedTrailingIconColor = colors.onSurface,
+            unfocusedTrailingIconColor = colors.onSurface,
+            disabledTrailingIconColor = colors.onSurface.copy(alpha = 0.65f),
+
+            cursorColor = colors.primary
         )
     )
 }

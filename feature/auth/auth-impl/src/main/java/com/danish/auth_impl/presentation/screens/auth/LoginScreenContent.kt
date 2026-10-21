@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.danish.designsystem.components.AppButton
 import com.danish.designsystem.components.AppText
@@ -30,14 +29,13 @@ import com.danish.designsystem.components.AppTextField
 import com.danish.designsystem.theme.AppShape
 import com.danish.designsystem.theme.AppTextStyle
 import com.danish.designsystem.theme.AppTheme
-import com.danish.designsystem.theme.SocialConnectTheme
 
 @Composable
 fun LoginScreenContent(
     state: LoginState,
     onEvent: (LoginEvent) -> Unit
 ) {
-    val colors= AppTheme.colors
+    val colors = AppTheme.colors
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -78,7 +76,8 @@ fun LoginScreenContent(
             shape = AppShape.ExtraLarge,
             colors = CardDefaults.cardColors(
                 containerColor = colors.surface
-            )
+            ),
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
         ) {
             Column(
                 modifier = Modifier.padding(24.dp)
@@ -165,20 +164,5 @@ fun LoginScreenContent(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-    }
-}
-
-
-@Preview(
-    name = "Login Light",
-    showBackground = true
-)
-@Composable
-private fun LoginLightPreview() {
-    SocialConnectTheme(darkTheme = false) {
-        LoginScreenContent(
-            state = LoginState(),
-            onEvent = {}
-        )
     }
 }
