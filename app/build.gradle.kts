@@ -63,6 +63,7 @@ dependencies {
     implementation(projects.core.di)
     implementation(projects.core.designsystem)
     implementation(projects.feature.auth.authApi)
+    implementation(projects.feature.feed.feedApi)
     implementation(projects.core.navigation)
     implementation(projects.core.cache.datastore)
 

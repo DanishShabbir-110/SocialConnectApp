@@ -46,4 +46,5 @@ dependencies {
 
     //Modules
     implementation(projects.feature.feed.feedApi)
+    implementation(projects.core.shared)
 }

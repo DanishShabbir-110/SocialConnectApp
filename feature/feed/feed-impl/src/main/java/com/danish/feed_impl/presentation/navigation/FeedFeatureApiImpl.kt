@@ -14,6 +14,6 @@ class FeedFeatureApiImpl: FeedFeatureApi {
         navigator: Navigator,
         provider: EntryProviderScope<NavKey>
     ) {
-        TODO("Not yet implemented")
+        provider.addFeedScreen(navigator = navigator)
     }
 }

@@ -66,7 +66,7 @@ class LoginViewModel(
             }
             try {
                 repository.login(username, password)
-                showToast("Login successful!")
+                emitEffects(LoginEffect.NavigateToFeed)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
