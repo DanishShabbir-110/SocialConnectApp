@@ -26,9 +26,11 @@ dependencies {
     //Modules
     implementation(projects.core.network)
     implementation(projects.data.auth)
+    implementation(projects.data.feed)
     implementation(projects.core.cache.datastore)
     implementation(projects.feature.auth.authImpl)
     implementation(projects.feature.feed.feedImpl)
+
     //testing
     testImplementation(libs.junit)
 }

@@ -1,4 +1,4 @@
-package com.danish.auth_impl.presentation.screens.auth
+package com.danish.auth_impl.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -23,6 +23,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.danish.auth_impl.presentation.screens.auth.LoginEvent
+import com.danish.auth_impl.presentation.screens.auth.LoginState
 import com.danish.designsystem.components.AppButton
 import com.danish.designsystem.components.AppText
 import com.danish.designsystem.components.AppTextField

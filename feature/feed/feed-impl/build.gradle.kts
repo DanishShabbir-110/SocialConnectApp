@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -38,13 +39,22 @@ dependencies {
     //Navigation 3
     implementation(libs.androidx.navigation3.runtime)
 
+    //Paging 3
+    implementation(libs.androidx.paging.compose)
+
     //Serialization
     implementation(libs.ktor.serialization.kotlinx.json)
 
     //Ktor
     implementation(libs.ktor.client.core)
 
+    //Coil 3
+    implementation(libs.coil.compose)
+
     //Modules
     implementation(projects.feature.feed.feedApi)
     implementation(projects.core.shared)
+    implementation(projects.core.designsystem)
+    implementation(projects.domain.feed)
+    implementation(projects.data.feed)
 }

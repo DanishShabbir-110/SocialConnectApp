@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.serialization)
+
 }
 
 android {
@@ -21,10 +23,17 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
+    //KTOR
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.kotlinx.json)
+    //Koin
+    implementation(libs.koin.core)
+
+    //Paging 3
+    implementation(libs.androidx.paging.compose)
+
+    //Modules
+    implementation(projects.domain.feed)
+    implementation(projects.core.network)
 }

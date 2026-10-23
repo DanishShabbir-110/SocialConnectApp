@@ -1,5 +1,6 @@
 package com.danish.socialconnectapp.presentation.navigation
 
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.entryProvider
@@ -23,7 +24,10 @@ fun AppNavigation(isLoggedIn: Boolean) {
             navigator = navigator,
             provider = this,
             onLoginSuccess = {
+                Log.d("NavDebug", "Login success callback called")
+
                 navigator.navigateAndPopStack(feedFeatureApi.feedEntry())
+                Log.d("NavDebug", "BackStack: ${navigator.backStack}")
             }
         )
         feedFeatureApi.entryProvider(navigator = navigator, provider = this)

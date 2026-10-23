@@ -1,5 +1,6 @@
 package com.danish.auth_impl.presentation.screens.auth
 
+import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.danish.auth.repository.AuthRepository
 import com.danish.shared.base.BaseEffects

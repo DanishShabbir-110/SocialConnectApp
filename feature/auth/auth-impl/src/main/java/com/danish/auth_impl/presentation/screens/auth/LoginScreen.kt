@@ -1,8 +1,8 @@
 package com.danish.auth_impl.presentation.screens.auth
 
 import androidx.compose.runtime.Composable
+import com.danish.auth_impl.presentation.components.LoginScreenContent
 import com.danish.navigation.Navigator
-import com.danish.shared.base.BaseEffects
 import com.danish.shared.base.BaseEffectsOfBaseViewModel
 import com.danish.shared.base.BaseScreen
 import kotlinx.coroutines.flow.Flow
@@ -25,7 +25,7 @@ fun LoginScreen(
         navigator = navigator
     ){state, onEvent ->
         LoginScreenContent(
-            state=state,
+            state = state,
             onEvent = onEvent
         )
     }
