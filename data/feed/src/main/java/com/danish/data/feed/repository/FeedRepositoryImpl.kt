@@ -2,6 +2,7 @@ package com.danish.data.feed.repository
 
 import com.danish.data.feed.remote.api.PostApi
 import com.danish.data.feed.remote.dto.toDomain
+import com.danish.domain.feed.model.Comment
 import com.danish.domain.feed.model.Post
 import com.danish.domain.feed.repository.FeedRepository
 import com.danish.network.ApiResult
@@ -55,6 +56,22 @@ class FeedRepositoryImpl(private val api: PostApi) : FeedRepository {
             }
 
             is ApiResult.Success -> result.data
+        }
+    }
+
+    override suspend fun getCommentsByPostId(postId: Int): List<Comment> {
+        return when (
+            val result = safeApiCall {
+                api.getCommentsByPostId(postId = postId).toDomain()
+            }
+        ) {
+            is ApiResult.Success -> result.data
+            is ApiResult.Error -> {
+                throw FeedRequestException(
+                    message = result.message,
+                    statusCode = result.code
+                )
+            }
         }
     }
 }
